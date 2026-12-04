@@ -58,6 +58,24 @@ assert_eq!(tax, 72_809);
 | 2024 | `TaxYear::Y2024` | PDF (prior year) |
 | 2025 | `TaxYear::Y2025` | HTML (current year) |
 
+### Tax year 2027 planning estimates
+
+The IRS has published the [2027 rate schedules (Rev. Proc. 2026-35, section 3.01)](https://www.irs.gov/irb/2026-48_irb).
+Use the separate estimate API for ordinary taxable income in whole dollars:
+
+```rust
+use us_tax_brackets::{estimate_tax_2027, FilingStatus};
+
+let tax = estimate_tax_2027(FilingStatus::Single, 75_000).unwrap();
+assert_eq!(tax, 11_042);
+```
+
+The 2027 rate-schedule estimate supports all five filing statuses and rounds
+the final result to whole dollars. It does not use the final 2027 Form 1040
+Tax Table, which may differ for income under $100,000. Credits, deductions,
+special rates and other taxes are outside its scope. The existing
+`compute_tax` and `TaxYear` API continues to use published Form 1040 data.
+
 ## Data sources
 
 All tax data is scraped from the official IRS Form 1040 instructions. The current year (2025) is scraped from the [HTML instructions page](https://www.irs.gov/instructions/i1040gi) using BeautifulSoup. Prior years are scraped from the [PDF instructions](https://www.irs.gov/pub/irs-prior/) using pdfplumber. The CSV files are stored in `data/<year>/` and embedded into the binary at compile time via `include_str!`.
