@@ -26,6 +26,10 @@
 //! | 2024 | [`TaxYear::Y2024`] |
 //! | 2025 | [`TaxYear::Y2025`] |
 //!
+//! For advance planning in tax year 2027, use [`estimate_tax_2027`], which
+//! applies the published rate schedules separately from the final Form 1040
+//! calculation methods.
+//!
 //! # Examples
 //!
 //! ```
@@ -53,7 +57,9 @@
 
 mod compute;
 mod data;
+mod estimate;
 mod types;
 
 pub use compute::compute_tax;
+pub use estimate::estimate_tax_2027;
 pub use types::{FilingStatus, TaxError, TaxYear};
